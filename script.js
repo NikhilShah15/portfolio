@@ -5,6 +5,7 @@
 const typingText = document.getElementById("typing");
 
 const words = [
+     "Data Science Enthusiast",
     "Data Professional",
               ];
 
@@ -198,5 +199,44 @@ if (footer) {
     footer.innerHTML =
 
         `© ${new Date().getFullYear()} All Rights Reserved`;
+
+}
+
+
+
+
+/* ==========================================
+        PROJECT TYPE TAGS
+========================================== */
+
+const projectTags = [
+    ["CareLoop", "Machine Learning · GenAI"],
+    ["Olist", "Data Analytics"],
+    ["Bike Rental", "Data Analytics"],
+    ["Netflix", "Data Analytics"],
+    ["Ideafy", "GenAI"],
+    ["Brain Tumor", "Machine Learning"],
+    ["E-commerce", "Web Development"]
+];
+
+const projectTitles = document.querySelectorAll(".project-content h3");
+
+for (let i = 0; i < projectTitles.length; i++) {
+
+    for (let j = 0; j < projectTags.length; j++) {
+
+        if (projectTitles[i].textContent.includes(projectTags[j][0])) {
+
+            const tag = document.createElement("span");
+
+            tag.className = "project-type";
+
+            tag.textContent = projectTags[j][1];
+
+            projectTitles[i].parentNode.insertBefore(tag, projectTitles[i]);
+
+        }
+
+    }
 
 }
