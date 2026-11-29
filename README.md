@@ -8,12 +8,13 @@ This repository contains my projects in **Data Analytics, Python, SQL, Machine L
 
 ## Project Order
 
-1. O-list
-2. Bike Rental
-3. Netflix
-4. Ideafy
-5. Brain Tumor
-6. E-commerce Store
+1. CareLoop No-Show Guard
+2. O-list
+3. Bike Rental
+4. Netflix
+5. Ideafy
+6. Brain Tumor
+7. E-commerce Store
 
 ### 🚲 Bike Rental Demand & Usage Analysis
 
