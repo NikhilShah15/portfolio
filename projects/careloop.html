@@ -1,1 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareLoop Clinics - No-Show Guard | Nikhil Shah</title>
+<meta name="description" content="Analysis and prediction of missed clinic appointments using Python, SQL, Scikit-learn and the Gemini API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.project-page{max-width:1100px;margin:0 auto;padding:120px 30px 80px}.project-header{text-align:center;margin-bottom:55px}.project-header h1{font-size:42px;line-height:1.2;margin-bottom:15px}.project-header p{max-width:850px;margin:0 auto 25px;line-height:1.8}.project-tech{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.project-tech span{padding:7px 16px;border-radius:20px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25)}.case-section{margin-bottom:55px}.case-section h2{font-size:28px;margin-bottom:20px}.case-section h3{font-size:21px;margin:25px 0 10px}.case-section p,.case-section li{line-height:1.8}.case-section ul{padding-left:25px}.visual-card{margin:25px 0 35px;text-align:center}.finding-image,.dashboard-image{width:100%;max-width:950px;border-radius:12px;display:block;margin:0 auto}.visual-caption{margin-top:10px;font-size:14px;opacity:.75}.action-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:25px}.back-button{display:inline-block;margin-bottom:30px}@media(max-width:768px){.project-page{padding:100px 20px 50px}.project-header h1{font-size:30px}.case-section h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header><nav class="navbar"><div class="logo">Nikhil<span>.</span></div><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#certifications">Certifications</a></li><li><a href="../index.html#contact">Contact</a></li></ul><div class="menu-btn">☰</div></nav></header>
+<main class="project-page">
+<a href="../index.html#projects" class="btn secondary back-button">← Back to Projects</a>
 
+<section class="project-header"><h1>CareLoop Clinics - No-Show Guard</h1><p>A data analysis and machine learning project that finds which clinic appointments are most likely to be missed, why patients miss them, and where a clinic should focus follow-up first.</p><div class="project-tech"><span>Python</span><span>SQL</span><span>Scikit-learn</span><span>Gemini API</span></div></section>
+
+<section class="case-section"><h2>Project Overview</h2><p><strong>Business question:</strong> Which appointments are most likely to be missed, why do patients miss them, and what should CareLoop do first?</p><p>The project follows the workflow <strong>Raw Data → Python Cleaning → SQL Analysis → Machine Learning → GenAI Note Analysis → Recommendations</strong>. It covers appointment records from 8 clinics across 6 cities. Of <strong>1,020 raw records, 990 were usable after cleaning</strong>, and <strong>218 of them (22.0%) were no-shows</strong>.</p></section>
+
+<section class="case-section"><h2>Key Findings</h2>
+
+<h3>Part 1 — Data Foundations</h3><p>The raw appointment data was ingested and cleaned in Python (Pandas). Rejected records were saved separately, <strong>1,020 raw records became 990 usable records</strong>, and lead time was calculated from the booking date and the appointment date. Clinic data was enriched with weather information from the Open-Meteo API.</p>
+
+<h3>Part 2 — SQL Analysis: Lead Time</h3><p>Appointments booked far in advance were missed much more often. Appointments booked <strong>31 or more days ahead had a 60.5% no-show rate</strong>, compared with <strong>16.2% for appointments booked 1 to 7 days ahead</strong>.</p><ul><li><strong>1–7 days:</strong> 390 appointments, 16.2% no-show</li><li><strong>8–14 days:</strong> 304 appointments, 17.4% no-show</li><li><strong>15–30 days:</strong> 253 appointments, 30.0% no-show</li><li><strong>31+ days:</strong> 43 appointments, 60.5% no-show</li></ul><p>The 31+ day group is small (43 appointments), so this pattern should be confirmed on more data.</p>
+
+<h3>Part 2 — SQL Analysis: Clinics</h3><p>No-show rates differ across clinics. <strong>Gomti Nagar Care Point (Lucknow) had the highest rate at 33.3%</strong>, while <strong>Vaishali Nagar Clinic (Jaipur) had the lowest at 13.8%</strong>. The SQL queries use joins, CTEs, CASE statements and the LAG and RANK window functions to compare clinics, months and lead-time groups.</p>
+
+<h3>Part 3 — Machine Learning</h3><p>The model uses age, distance, fee, lead days, prior no-shows, reminder status, booking channel and visit type to predict whether an appointment will be missed. Logistic Regression, a Decision Tree and a Random Forest (including a tuned version) were compared.</p><ul><li><strong>Selected model:</strong> Logistic Regression</li><li><strong>Cross-validation ROC-AUC:</strong> 0.774</li><li><strong>Test ROC-AUC:</strong> approximately 0.79</li><li><strong>Risk threshold:</strong> 0.35 instead of 0.50, which raised the F1-score from 0.347 to 0.489 and recall from 0.249 to 0.467 (precision moved from 0.575 to 0.513)</li></ul><p>Lowering the threshold catches more appointments that will be missed, at the cost of some extra false alarms. This suits a front desk that wants to call at-risk patients.</p>
+
+<h3>Part 4 — GenAI Follow-up Note Analysis</h3><p>The Gemini API was used to read patient follow-up notes and return a structured result for each one: root cause, confidence, a short summary and a recommended action. Pydantic was used to validate every response. Of <strong>10 notes, 9 produced valid results and 1 blank note was skipped</strong>.</p><ul><li>Forgot or no reminder: 2</li><li>Distance or transport: 2</li><li>Work or schedule: 2</li><li>Other: 2</li><li>Cost or fee: 1</li><li>Illness or emergency: 1</li></ul>
+</section>
+
+<section class="case-section"><h2>Actionable Recommendations</h2><ul><li><strong>Focus on Long Lead Times:</strong> Concentrate follow-up on appointments booked well in advance, especially 31 or more days ahead.</li><li><strong>Prioritise Front-Desk Calls:</strong> Use the Logistic Regression risk score with the 0.35 threshold to decide which patients to call first.</li><li><strong>Learn from Follow-up Notes:</strong> Use the root causes found in patient notes, such as forgotten reminders, distance and work schedules, to design better reminders and scheduling options.</li></ul></section>
+
+<section class="case-section"><h2>Limitations</h2><ul><li><strong>Model generalisation:</strong> Results may change in clinics with different patients, appointment patterns or data.</li><li><strong>Limited dataset:</strong> The model can only learn from the appointment records it was trained on, and the GenAI step covers only 10 notes.</li><li><strong>Changing circumstances:</strong> Illness, emergencies, transport problems and schedule changes cannot be predicted from appointment details alone.</li></ul></section>
+
+<section class="case-section"><h2>Project Files</h2><div class="action-buttons"><a href="https://github.com/NikhilShah15/nikhil-portfolio/tree/main/assets/projects/careloop" target="_blank" class="btn primary">Project Repository</a><a href="https://github.com/NikhilShah15/nikhil-portfolio/blob/main/assets/projects/careloop/01_ingest_clean.ipynb" target="_blank" class="btn secondary">Data Cleaning</a><a href="https://github.com/NikhilShah15/nikhil-portfolio/blob/main/assets/projects/careloop/02_queries.sql" target="_blank" class="btn secondary">SQL Analysis</a><a href="https://github.com/NikhilShah15/nikhil-portfolio/blob/main/assets/projects/careloop/03_model.ipynb" target="_blank" class="btn secondary">Machine Learning</a><a href="https://github.com/NikhilShah15/nikhil-portfolio/blob/main/assets/projects/careloop/04_genai.ipynb" target="_blank" class="btn secondary">GenAI Analysis</a></div></section>
+</main>
+<footer><h3>Nikhil Ashish Shah</h3><p>Data Analytics • Python • SQL • Machine Learning</p><p>© 2026 All Rights Reserved</p></footer>
+<script src="../script.js"></script>
+</body></html>
